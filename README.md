@@ -1,4 +1,4 @@
-# AI-Powered SOC Assistant
+# AI-Powered SOC Assistant - Intelligent Security Monitoring, Threat Detection & Incident Investigation Platform
 
 An AI-assisted security operations platform that turns raw security logs into prioritized, explained, and investigation-ready incidents.
 
