@@ -1,4 +1,0 @@
-project_id = "cezqjbzsbhuyencyutng"
-
-[functions.summarize-incident]
-verify_jwt = false
