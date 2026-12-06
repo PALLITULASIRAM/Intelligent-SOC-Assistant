@@ -1,0 +1,9 @@
+{
+  "projectId": "73457006",
+  "functions": {
+    "summarize-incident": {
+      "hasChanged": false,
+      "hash": "0604b8ba8edf92c1d41c9176108031f53e01077e7e27c513209d6e2531f86cbf"
+    }
+  }
+}
