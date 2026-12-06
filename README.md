@@ -1,7 +1,13 @@
-# AI-Powered SOC Assistant
+<div align="center">
+
+#  AI-Powered SOC Assistant
 
 Security monitoring, threat detection, and AI-assisted incident investigation in one analyst dashboard.
 
+
+</div>
+
+---
 
 ## Overview
 
@@ -9,13 +15,19 @@ Security teams deal with large volumes of logs and alerts, and manually correlat
 
 It follows a human-in-the-loop model: the platform assists analysts with detection and investigation, and never executes containment or remediation on its own.
 
+<!-- Add 2-3 screenshots here, for example:
+![Dashboard](docs/screenshots/dashboard.png)
+![Alert Detail](docs/screenshots/alert-detail.png)
+![Incident Timeline](docs/screenshots/incident.png)
+-->
+
 ## Highlights
 
-- Rule-based detection: for six attack scenarios, each mapped to a MITRE ATT&CK technique
-- Statistical anomaly scoring: (0–100) using z-scores with Welford-style online statistics
-- Threat intelligence enrichment: against a managed IOC watchlist (IPs, domains, hashes, user agents)
-- AI incident: summaries via OpenAI GPT-4o-mini or Anthropic Claude 3.5 Haiku, with a deterministic rule-based fallback
-- Full incident workflow: create, link alerts, assign, track status, add analyst notes, export reports to PDF
+- Rule-based detection for six attack scenarios, each mapped to a MITRE ATT&CK technique
+- Statistical anomaly scoring (0–100) using z-scores with Welford-style online statistics
+- Threat intelligence enrichment against a managed IOC watchlist (IPs, domains, hashes, user agents)
+- AI incident summaries via OpenAI GPT-4o-mini or Anthropic Claude 3.5 Haiku, with a deterministic rule-based fallback
+- Full incident workflow: create cases, link alerts, assign, track status, add analyst notes, and export reports to PDF
 
 ## Features
 
@@ -27,7 +39,7 @@ It follows a human-in-the-loop model: the platform assists analysts with detecti
 | Anomaly Detection | Behavioral features: event frequency, outbound volume, unusual ports, auth-failure ratio, off-hours activity |
 | Threat Intel | IOC watchlist with add/remove, severity classification, automatic event matching |
 | Alerts | Severity and status views, correlated events, IOC matches, analyst notes, generated reports |
-| Incidents | Alert linking, analyst assignment, Open / Investigating / Resolved states, activity journal, PDF export |
+| Incidents | Alert linking, analyst assignment, Open / Investigating / Resolved states, append-only activity journal, PDF export |
 | Playbook | Triage, investigation and hunting, escalation, documentation and reporting |
 
 ### Detection Rules
@@ -40,6 +52,13 @@ It follows a human-in-the-loop model: the platform assists analysts with detecti
 | Privilege Escalation | Changes to privileged groups such as sudo or administrators | T1098 |
 | Remote Script Execution | `curl`/`wget` output piped directly into a shell | T1059.004 |
 | Data Exfiltration | Outbound transfers over 50 MB to external IPs | T1041 |
+
+### Incident Workflow
+
+- Case creation from alerts: select related alerts, set a title and assignee. The incident inherits the highest severity and merges affected users, hosts, and IPs.
+- Enforced lifecycle: `open → investigating → resolved`, with a resolution summary required to close. Enforced at the database level.
+- Audit-friendly timeline: append-only journal of opened, status change, alert linked, note, and export events with author and timestamp.
+- PDF export: a Journal PDF (header and timeline) or a Full Report PDF (notes, linked alerts, raw events, IOC matches, AI summary). Generated through the browser print dialog with no extra PDF library, and each export is logged to the timeline.
 
 ## Architecture
 
@@ -68,6 +87,7 @@ flowchart TD
 ## Tech Stack
 
 | Layer | Technologies |
+|---|---|
 | Frontend | React, TypeScript, Vite, Tailwind CSS, Lucide React |
 | Backend | Supabase, PostgreSQL, Supabase Edge Functions (Deno) |
 | AI | OpenAI GPT-4o-mini, Anthropic Claude 3.5 Haiku, prompt engineering |
@@ -96,7 +116,7 @@ AI-Powered-SOC-Assistant/
 
 ### Prerequisites
 
-- Node.js and npm
+- Node.js 18+ and npm
 - A Supabase account
 - An OpenAI or Anthropic API key (optional, for LLM-generated reports)
 
@@ -110,16 +130,16 @@ npm install
 
 ### Configuration
 
-1. Create a `.env` file in the project root:
+1. Create a `.env` file in the project root (or copy `.env.example`):
 
    ```env
    VITE_SUPABASE_URL=your_supabase_project_url
    VITE_SUPABASE_ANON_KEY=your_supabase_anon_key
    ```
 
-2. In the Supabase SQL Editor, run the files in `supabase/migrations/` in chronological order. This creates the `security_events`, `alerts`, `threat_intel`, `alert_summaries`, `detection_rules`, `incidents`, and `incident_updates` tables.
+2. In the Supabase SQL Editor, run the files in `supabase/migrations/` in chronological order. This creates the `security_events`, `alerts`, `threat_intel`, `alert_summaries`, `detection_rules`, `incidents`, and `incident_updates` tables and seeds the IOC watchlist.
 
-3. *(Optional)* Enable AI summaries by storing a provider key as a server-side secret and deploying the Edge Function:
+3. (Optional) Enable AI summaries by storing a provider key as a server-side secret and deploying the Edge Function:
 
    ```bash
    supabase secrets set OPENAI_API_KEY=your_openai_api_key
@@ -141,6 +161,16 @@ npm run dev
 
 Open `http://localhost:5173`.
 
+### Scripts
+
+| Command | Description |
+|---|---|
+| `npm run dev` | Start the development server |
+| `npm run build` | Create a production build |
+| `npm run preview` | Preview the production build |
+| `npm run lint` | Run ESLint |
+| `npm run typecheck` | Run the TypeScript type check |
+
 ## How It Works
 
 1. Generate simulated Linux and Windows security events
@@ -157,6 +187,7 @@ Open `http://localhost:5173`.
 - API keys are stored as server-side Supabase secrets and never exposed to the frontend.
 - AI-generated reports are investigative aids and must be validated by an analyst.
 - The current database policies allow broad anonymous access for a single-tenant demo console. **Do not deploy publicly** without adding authentication, authorization, and Row Level Security.
+- Never commit `.env` files or API keys.
 
 ## Scope and Limitations
 
@@ -193,8 +224,6 @@ This project is for educational and demonstration purposes. All security events 
 ## Author
 
 PALLI TULASIRAM
+Software Engineer | Python • Cybersecurity • IEEE Published Researcher
 
-Software Engineer | Python • Full Stack • Cybersecurity • IEEE Published Researcher
-
-[GitHub](https://github.com/PALLITULASIRAM)
-[LinkedIn](https://linkedin.com/in/tulasi-ram-54029a24b)
+[GitHub](https://github.com/PALLITULASIRAM) · [LinkedIn](https://linkedin.com/in/tulasi-ram-54029a24b)
