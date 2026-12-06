@@ -224,6 +224,7 @@ This project is for educational and demonstration purposes. All security events 
 ## Author
 
 PALLI TULASIRAM
+
 Software Engineer | Python • Cybersecurity • IEEE Published Researcher
 
 [GitHub](https://github.com/PALLITULASIRAM) · [LinkedIn](https://linkedin.com/in/tulasi-ram-54029a24b)
